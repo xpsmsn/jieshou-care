@@ -1,0 +1,31 @@
+# 本地工具 / 记忆
+.workbuddy/
+
+# 构建产物
+android/build/
+android/dist/
+android/assets/www/
+prototype/.preview/
+prototype/.preview-v2/
+prototype/.preview-v3/
+
+# 签名密钥与私有环境
+*.keystore
+*.jks
+.env
+.env.*
+!.env.example
+backend/pocketbase/pb_data/
+backend/pocketbase/pb_public/
+backend/pocketbase/pb_migrations/
+
+# 不随开源仓库发布的内部材料
+docs/review/
+searched-images/
+design/
+
+# 系统与临时文件
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

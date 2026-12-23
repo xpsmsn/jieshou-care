@@ -1,0 +1,28 @@
+services:
+  pocketbase:
+    image: ghcr.io/muchobien/pocketbase:latest
+    container_name: pocketbase
+    restart: unless-stopped
+    # .env 同时作为容器环境变量来源（ENCRYPTION / JIESHOU_SUPERADMIN_EMAILS）
+    # 和 setup_collections.py 的管理员凭据来源（PB_ADMIN_EMAIL / PB_ADMIN_PASSWORD）
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Shanghai
+      PB_HOST: 0.0.0.0
+      PB_PORT: 8090
+    ports:
+      # 只绑定本机回环：对外发布请用反向代理 / 隧道（HTTPS），不要直接暴露到公网
+      - "127.0.0.1:18090:8090"
+    volumes:
+      - ./pb_data:/pb_data
+      - ./pb_hooks:/pb_hooks
+      - ./pb_public:/pb_public
+      - ./pb_migrations:/pb_migrations
+    command: ["--migrationsDir=/pb_migrations", "--encryptionEnv", "ENCRYPTION"]
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8090/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

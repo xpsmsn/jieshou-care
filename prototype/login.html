@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F1EA">
+  <meta name="description" content="接手 · 内部使用">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23B43F2B'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23F9F3E6' font-family='serif'%3E%E6%8E%A5%3C/text%3E%3C/svg%3E">
+  <title>接手 · 内部登录</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/ledger.css">
+</head>
+<body class="auth-body">
+  <main class="auth-page auth-page--slim">
+    <section class="auth-card auth-card--slim" aria-label="内部登录与申请">
+      <div class="auth-brand-top">
+        <span class="mark mark-seal" aria-hidden="true">接</span>
+        <div><strong>接手</strong><span>家庭照护手帖 · 内部使用</span></div>
+        <span class="internal-tag">仅限成员</span>
+      </div>
+
+      <div class="auth-session" id="sessionInfo" hidden></div>
+      <div class="auth-alert" id="authAlert" role="alert" hidden></div>
+
+      <div id="authPanel">
+        <div class="auth-tabs" role="tablist" aria-label="登录或申请">
+          <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login" id="tabLogin">登录</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="register" id="tabRegister">申请使用</button>
+        </div>
+
+        <h2 id="authTitle">登录</h2>
+        <p class="auth-sub" id="authSub">仅已通过管理员批准的成员可以登录。</p>
+
+        <form class="auth-form" id="loginForm" novalidate autocomplete="on">
+          <div class="auth-field">
+            <label for="loginEmail">邮箱</label>
+            <input id="loginEmail" name="email" type="email" inputmode="email" autocomplete="username" placeholder="输入邮箱" required>
+          </div>
+          <div class="auth-field">
+            <label for="loginPassword">密码</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="输入密码" required>
+          </div>
+          <button class="auth-submit" type="submit" id="loginSubmit">登录</button>
+          <div class="auth-row"><span></span><button class="auth-link-btn" type="button" id="toRegisterLink">没有账号？申请使用</button></div>
+        </form>
+
+        <form class="auth-form" id="registerForm" novalidate autocomplete="on" hidden>
+          <div class="auth-field">
+            <label for="regName">称呼</label>
+            <input id="regName" name="name" type="text" maxlength="20" autocomplete="nickname" placeholder="例如：林晓" required>
+          </div>
+          <div class="auth-field">
+            <label for="regEmail">邮箱</label>
+            <input id="regEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="用于接收审批与登录" required>
+          </div>
+          <div class="auth-field">
+            <label for="regPassword">密码</label>
+            <input id="regPassword" name="password" type="password" autocomplete="new-password" placeholder="至少 8 位" minlength="8" required>
+          </div>
+          <div class="auth-field">
+            <label for="regPassword2">确认密码</label>
+            <input id="regPassword2" name="passwordConfirm" type="password" autocomplete="new-password" placeholder="再次输入密码" minlength="8" required>
+          </div>
+          <button class="auth-submit" type="submit" id="regSubmit">提交使用申请</button>
+          <p class="auth-hint auth-hint--block">提交后需管理员批准；批准前无法登录。</p>
+          <div class="auth-row"><span></span><button class="auth-link-btn" type="button" id="toLoginLink">已有账号？去登录</button></div>
+        </form>
+      </div>
+
+      <div class="pending-box" id="pendingBox" hidden>
+        <span class="pending-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <h2>申请已提交</h2>
+        <p id="pendingEmail">请等待管理员批准。批准后，直接用刚才的邮箱和密码在这里登录即可。</p>
+        <button class="auth-submit" type="button" id="pendingBack">返回登录</button>
+      </div>
+
+      <p class="auth-note">仅限内部成员使用，请勿转发登录地址或账号。本应用仅用于家庭照护记录与协作，不构成医疗建议；紧急情况请拨打 120。</p>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+/* =========================================================
+   接手 · 账号与同步界面样式（云同步卡片 / 账号中心 / 绑定 / 冲突 / 邀请）
+   ========================================================= */
+
+/* ---------- 我的页：云同步卡片 ---------- */
+.cloud-card {
+  margin-top: 12px; padding: 14px; border-radius: var(--radius-lg);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+}
+.cloud-card--conflict, .cloud-card--error { border-color: color-mix(in srgb, var(--danger) 36%, var(--line)); }
+.cloud-card--offline { border-color: color-mix(in srgb, var(--warn) 34%, var(--line)); }
+.cloud-head { display: flex; align-items: flex-start; gap: 10px; }
+.cloud-head .quick-icon { width: 40px; height: 40px; border-radius: 14px; flex: 0 0 auto; }
+.cloud-head .quick-icon .icon { width: 19px; height: 19px; }
+.cloud-title-wrap { flex: 1; min-width: 0; }
+.cloud-title-wrap h3 { font-size: 14px; font-weight: 800; line-height: 1.4; color: var(--ink); word-break: break-word; }
+.cloud-title-wrap p { margin-top: 3px; font-size: 12px; line-height: 1.55; color: var(--muted); word-break: break-word; }
+.sync-pill {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 99px;
+  font-size: 12px; font-weight: 800; line-height: 1.2; white-space: nowrap;
+  background: var(--surface-soft); color: var(--ink-soft); border: 1px solid var(--line);
+}
+.sync-pill i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+.sync-pill--synced { background: var(--primary-soft); color: var(--primary-strong); border-color: color-mix(in srgb, var(--primary) 22%, transparent); }
+.sync-pill--local { background: var(--blue-soft); color: var(--blue); border-color: color-mix(in srgb, var(--blue) 22%, transparent); }
+.sync-pill--unbound, .sync-pill--offline, .sync-pill--syncing { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 24%, transparent); }
+.sync-pill--conflict, .sync-pill--error { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 26%, transparent); }
+.sync-pill--syncing i { animation: syncPulse 1s ease-in-out infinite; }
+@keyframes syncPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+.cloud-meta { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); }
+.cloud-meta span { display: flex; align-items: flex-start; gap: 5px; font-size: 12px; line-height: 1.5; color: var(--muted); word-break: break-word; }
+.cloud-meta .icon { width: 13px; height: 13px; margin-top: 1px; flex: 0 0 auto; }
+.cloud-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+.cloud-actions .btn { flex: 1 1 auto; min-height: 38px; }
+
+/* ---------- 弹层内通用：账号 / 绑定 / 冲突 / 邀请 ---------- */
+.account-sheet { min-width: 0; }
+.account-user-card {
+  display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-xs);
+}
+.account-user-card .avatar { width: 42px; height: 42px; font-size: 16px; }
+.account-user-main { flex: 1; min-width: 0; }
+.account-user-main strong { display: block; font-size: 14px; font-weight: 800; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.account-user-main span { display: block; margin-top: 1px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.account-family-card { padding: 13px; border-radius: 18px; background: var(--surface-soft); border: 1px solid var(--line); }
+.account-family-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.account-family-top h3 { margin-top: 2px; font-size: 17px; font-weight: 800; line-height: 1.35; word-break: break-word; }
+.account-family-card .visit-meta { margin-top: 9px; }
+
+.kv-list { display: flex; flex-direction: column; border-radius: 16px; background: var(--surface-soft); border: 1px solid var(--line); padding: 2px 12px; }
+.kv-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 9px 0; font-size: 12px; line-height: 1.55; }
+.kv-row + .kv-row { border-top: 1px solid var(--line); }
+.kv-row span { color: var(--muted); flex: 0 0 auto; }
+.kv-row strong { font-weight: 700; color: var(--ink-soft); text-align: right; word-break: break-word; }
+
+.section-divider { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.section-divider::before, .section-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.select-input {
+  width: 100%; height: 42px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--surface-soft); color: var(--ink); font-size: 13px; outline: none;
+}
+.select-input:focus { border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+
+/* ---------- 冲突处理 ---------- */
+.conflict-form { display: flex; flex-direction: column; gap: 12px; }
+.conflict-list { display: flex; flex-direction: column; gap: 10px; }
+.conflict-item { padding: 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-xs); }
+.conflict-head { display: flex; align-items: center; gap: 7px; }
+.conflict-head strong { font-size: 13px; font-weight: 800; line-height: 1.45; }
+.conflict-index {
+  width: 20px; height: 20px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  background: var(--warn-soft); color: var(--warn); font-family: var(--font-num); font-size: 12px; font-weight: 800;
+}
+.conflict-path { margin: 4px 0 9px 27px; font-size: 12px; line-height: 1.45; color: var(--muted); word-break: break-all; }
+.conflict-choice {
+  display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface-soft); transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+.conflict-choice + .conflict-choice { margin-top: 6px; }
+.conflict-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.conflict-radio { width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--surface); flex: 0 0 auto; margin-top: 1px; position: relative; }
+.conflict-choice input:checked + .conflict-radio { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3.5px var(--surface); }
+.conflict-choice:has(input:checked) { border-color: color-mix(in srgb, var(--primary) 45%, var(--line)); background: color-mix(in srgb, var(--primary-soft) 55%, var(--surface)); }
+.conflict-choice:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--primary) 35%, transparent); outline-offset: 1px; }
+.conflict-choice-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.conflict-choice-main b { font-size: 12px; font-weight: 800; color: var(--ink-soft); line-height: 1.4; }
+.conflict-choice-main em { font-style: normal; font-size: 12px; line-height: 1.5; color: var(--ink); word-break: break-word; }
+
+/* ---------- 我的身份切换 ---------- */
+.identity-box {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 11px 12px;
+  border-radius: 16px; background: var(--surface-soft); border: 1px solid var(--line);
+}
+.identity-box-copy { flex: 1; min-width: 0; }
+.identity-box-copy strong { display: block; font-size: 12.5px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+.identity-box-copy span { display: block; margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.identity-box .btn { flex: 0 0 auto; }
+
+/* ---------- 超级管理员：内部管理 ---------- */
+.admin-card { border-color: color-mix(in srgb, var(--purple) 26%, var(--line)); }
+.sync-pill--admin { background: var(--purple-soft); color: var(--purple); border-color: color-mix(in srgb, var(--purple) 24%, transparent); }
+.admin-row { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; }
+.admin-row + .admin-row { border-top: 1px solid var(--line); }
+.admin-main { flex: 1; min-width: 0; }
+.admin-name { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 800; line-height: 1.4; color: var(--ink); word-break: break-word; }
+.admin-email { margin-top: 2px; font-size: 12px; line-height: 1.45; color: var(--ink-soft); word-break: break-all; }
+.admin-meta { margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.admin-actions { flex: 0 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
+.admin-actions .pill { align-self: flex-end; }
+
+/* ---------- 云端邀请 ---------- */
+.invite-list { display: flex; flex-direction: column; gap: 8px; }
+.invite-row {
+  display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 16px;
+  background: var(--surface-soft); border: 1px solid var(--line);
+}
+.invite-main { flex: 1; min-width: 0; }
+.invite-code { font-family: var(--font-num); font-size: 19px; font-weight: 800; letter-spacing: 0.12em; color: var(--ink); line-height: 1.3; }
+.invite-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.invite-actions { display: flex; flex-direction: column; gap: 5px; flex: 0 0 auto; }
+
+/* ---------- 我的页：本机离线版卡片 ---------- */
+.cloud-card--local { border-color: color-mix(in srgb, var(--primary) 24%, var(--line)); }
+.local-role { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--line); }
+.local-role-label { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); flex: 0 0 auto; }
+.role-seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 99px; background: var(--surface-soft); border: 1px solid var(--line); }
+.role-seg-btn {
+  min-width: 48px; height: 30px; padding: 0 11px; border-radius: 99px; border: 0; background: transparent;
+  font-family: var(--font-sans); font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.role-seg-btn.is-on { background: var(--surface); color: var(--primary-strong); box-shadow: var(--shadow-xs); }
+.role-seg-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.cloud-card--local .form-note { margin-top: 9px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+@media (max-width: 360px) {
+  .cloud-head { gap: 8px; }
+  .sync-pill { font-size: 12px; padding: 3px 6px; }
+  .cloud-head .quick-icon { width: 36px; height: 36px; }
+  .invite-code { font-size: 17px; }
+  .kv-row { gap: 8px; font-size: 12px; }
+  .role-seg-btn { min-width: 42px; padding: 0 8px; }
+}
