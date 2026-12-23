@@ -120,7 +120,7 @@
         body: o.body === undefined ? undefined : JSON.stringify(o.body),
       });
     } catch (err) {
-      const e = new Error("无法连接服务器，请检查网络或 Tailscale 是否已连接");
+      const e = new Error("无法连接服务器，请检查网络后重试");
       e.code = "network";
       e.isNetwork = true;
       throw e;

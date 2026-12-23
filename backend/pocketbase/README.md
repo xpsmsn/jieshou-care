@@ -85,6 +85,6 @@ curl -sS -o /dev/null -w '%{http_code}\n' -H "Authorization: <user-token>" \
 
 ## 安全提醒
 
-- **不要把 18090 直接暴露到公网**。需要外网访问时用 HTTPS 反向代理（Caddy / Nginx / 云隧道）或仅 Tailscale 内网可达；PocketBase 管理后台在 `/_/`，请使用强口令并尽量限制其访问来源。
+- **不要把 18090 直接暴露到公网**。需要外网访问时用 HTTPS 反向代理（Caddy / Nginx / 云隧道）并限制访问来源；PocketBase 管理后台在 `/_/`，请使用强口令并尽量限制其访问来源。
 - `.env`、`pb_data/`、任何 keystore 都不要提交到仓库；定期备份 `pb_data` 并确认能恢复。
 - 家庭数据属于敏感个人信息：开启 HTTPS、使用强口令、不要把邀请码或登录地址发到公开群。

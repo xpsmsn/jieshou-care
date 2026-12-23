@@ -870,7 +870,7 @@
 
   function normalizeBindingError(err) {
     if (isNetworkErr(err)) {
-      const e = new Error("无法连接云端，请检查网络或 Tailscale 后再试");
+      const e = new Error("无法连接云端，请检查网络后再试");
       e.code = "network";
       return e;
     }

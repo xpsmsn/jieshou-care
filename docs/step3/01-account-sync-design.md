@@ -270,7 +270,7 @@ services:
 ```
 
 - 目录：`/opt/pocketbase/pb_hooks/jieshou.pb.js`、`jieshou_lib.js`；集合初始化脚本 `backend/pocketbase/setup_collections.py`（读取 `.env` 的管理员邮箱/密码，不打印凭据）。
-- 对外只通过 HTTPS 反向代理或内网隧道（例如 Tailscale Serve）访问 `https://your-server.example` → `http://127.0.0.1:18090`；不要把 18090 直接暴露到 LAN/公网。
+- 对外只通过 HTTPS 反向代理或内网隧道访问 `https://your-server.example` → `http://127.0.0.1:18090`；不要把 18090 直接暴露到 LAN/公网。
 - 健康检查：`GET /api/health`；无 token 访问 `/api/jieshou/*` 必须 401；普通用户直连 `families/family_members/family_invites` 记录接口必须 403。
 - 管理员凭据、`.env` 与 `pb_data` 不进版本库；`JIESHOU_SUPERADMIN_EMAILS` 必须在 `.env` 里配置。
 
