@@ -98,6 +98,7 @@
     const state = S.get();
     const prevScroll = els.screen ? els.screen.scrollTop : 0;
     applyTheme();
+    if (els.app) els.app.dataset.tab = ui.activeTab;
     if (els.screen) els.screen.classList.toggle("is-enter", !!opts.enter);
     els.topbar.innerHTML = V.topbar(state, ui.activeTab, ui.viewRole);
     els.tabbar.innerHTML = V.tabbar(ui.activeTab);
@@ -1861,6 +1862,25 @@
     }
   }
 
+  /* ---------- 安卓返回键：先关最上层界面，再回首页，最后才退到后台 ---------- */
+  function androidBack() {
+    try {
+      if (els.dialogLayer && els.dialogLayer.classList.contains("is-open")) {
+        if (ui.dialog && ui.dialog.dismissible !== false) { const d = ui.dialog.onDismiss; closeDialog(); if (d) d(); }
+        return true;
+      }
+      if (ui.sheetOpen) { closeSheet(); return true; }
+      if (ui.sessionOpen) {
+        if (ui.sessionView === "active") requestExitActive();
+        else if (ui.sessionView === "summary") finishSummary();
+        else { hideSessionLayer(); render({ resetScroll: false }); }
+        return true;
+      }
+      if (ui.activeTab !== "today") { ui.activeTab = "today"; render({ resetScroll: true, enter: true }); return true; }
+    } catch (err) { /* ignore */ }
+    return false;
+  }
+
   function handleVisibility() { if (!document.hidden && ui.sessionView === "active") updateActiveUI(); }
 
   /* ---------- 云同步状态事件 ---------- */
@@ -1994,5 +2014,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 
-  JS.app = { render, toast, openFetalFlow, startFlow, openSheet, closeSheet, openDialog, closeDialog };
+  JS.app = { render, toast, openFetalFlow, startFlow, openSheet, closeSheet, openDialog, closeDialog, androidBack };
 })();

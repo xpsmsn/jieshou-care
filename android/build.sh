@@ -6,8 +6,8 @@
 # 环境变量：
 #   ANDROID_SDK      SDK 目录（默认 ~/Android/Sdk，也可写 D:/Android/Sdk）
 #   JAVA_HOME        JDK 目录（默认取 PATH 里的 javac/java）
-#   VERSION_NAME     版本名（默认 2.0.0）
-#   VERSION_CODE     版本号（默认 2）
+#   VERSION_NAME     版本名（默认 2.1.0）
+#   VERSION_CODE     版本号（默认 6）
 #   KEYSTORE_PATH    签名 keystore（可选；不提供则只产出未签名包）
 #   KEYSTORE_PASS    签名口令
 #   KEY_ALIAS        签名别名（默认 jieshou）
@@ -18,8 +18,8 @@ ROOT="$(cd "$HERE/.." && pwd)"
 SDK="${ANDROID_SDK:-$HOME/Android/Sdk}"
 BT="${BUILD_TOOLS:-$SDK/build-tools/34.0.0}"
 PLATFORM_JAR="${ANDROID_PLATFORM:-$SDK/platforms/android-33/android.jar}"
-VERSION_NAME="${VERSION_NAME:-2.0.0}"
-VERSION_CODE="${VERSION_CODE:-2}"
+VERSION_NAME="${VERSION_NAME:-2.1.0}"
+VERSION_CODE="${VERSION_CODE:-6}"
 
 if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/javac" ]; then
   export PATH="$JAVA_HOME/bin:$PATH"

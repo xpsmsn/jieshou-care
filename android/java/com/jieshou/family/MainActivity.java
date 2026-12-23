@@ -187,7 +187,7 @@ public class MainActivity extends Activity {
         s.setSupportZoom(false);
         s.setBuiltInZoomControls(false);
         s.setDisplayZoomControls(false);
-        s.setUserAgentString(s.getUserAgentString() + " JieshouAndroid/2.0");
+        s.setUserAgentString(s.getUserAgentString() + " JieshouAndroid/2.1");
         if (Build.VERSION.SDK_INT >= 26) {
             s.setSafeBrowsingEnabled(true);
         }
@@ -229,7 +229,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String appVersion() {
-            return "2.0.0";
+            return "2.1.0";
         }
     }
 
@@ -368,7 +368,6 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public void onBackPressed() {
         if (errorView != null && errorView.getVisibility() == View.VISIBLE) {
             errorView.setVisibility(View.GONE);
@@ -376,12 +375,23 @@ public class MainActivity extends Activity {
             webView.loadUrl(START_URL);
             return;
         }
-        String url = webView != null ? webView.getUrl() : null;
+        if (webView == null) { moveTaskToBack(true); return; }
+        // 先交给页面处理返回（关闭弹层 / 对话框 / 胎动全屏，或从其它 Tab 回到「今天」），都没处理才退到后台
+        webView.evaluateJavascript(
+                "(function(){try{return !!(window.JS&&JS.app&&JS.app.androidBack&&JS.app.androidBack());}catch(e){return false;}})();",
+                new ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String value) {
+                        if (!"true".equals(value)) fallbackBack();
+                    }
+                });
+    }
+
+    private void fallbackBack() {
+        if (webView == null) { moveTaskToBack(true); return; }
+        String url = webView.getUrl();
         boolean atRoot = url == null || url.startsWith(ASSET_WWW);
-        if (!atRoot && webView != null && webView.canGoBack()) {
-            webView.goBack();
-            return;
-        }
+        if (!atRoot && webView.canGoBack()) { webView.goBack(); return; }
         moveTaskToBack(true);
     }
 

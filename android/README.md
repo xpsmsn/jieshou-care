@@ -1,10 +1,10 @@
-# 接手 · 安卓离线版（v2.0.0）
+# 接手 · 安卓离线版（v2.1.0）
 
 > 把 `prototype/` 前端完整打进 APK 的 WebView 离线壳：**免登录、不联网、不申请任何权限**，数据只保存在手机的 WebView 存储里。
 
 ## 产物与规格
 
-- 包名 `com.jieshou.family`，应用名「接手」，versionName 2.0.0（versionCode 2）
+- 包名 `com.jieshou.family`，应用名「接手」，versionName 2.1.0（versionCode 6）
 - minSdk 23（Android 6.0+），targetSdk 33
 - **权限：无**（Manifest 未声明任何权限，包括网络权限；页面全部来自安装包内置 `assets/www`）
 - 启动地址：`file:///android_asset/www/index.html?local=1`（本地离线模式，见下文）
@@ -29,7 +29,8 @@
 - 导出备份：JS 调用 `window.JieshouAndroid.saveBackupFile(filename, content)`，由原生写入 `getExternalFilesDir(DIRECTORY_DOCUMENTS)` 并返回路径（无需存储权限）
 - 导入备份 / 更换封面选图：`onShowFileChooser` 调起系统文件选择器（SAF）
 - 外链（http/https/tel/mailto/sms）交给系统处理；应用内 `file:///android_asset/www/` 直接放行
-- 返回键：非根页面后退，根页面退到后台；页面加载失败时的重试页；奶油色启动页
+- 返回键：先交给页面处理（关闭弹层 / 对话框、退出胎动全屏、从其它 Tab 回到「今天」），都处理不了才退到后台；页面加载失败时的重试页；奶油色启动页
+- 宽屏适配：手机单列 + 折叠屏展开 / 平板（≥680px）两栏首页、居中弹层与悬浮底部导航
 
 ## 目录
 
@@ -59,7 +60,7 @@ export KEYSTORE_PATH="$PWD/my-release.keystore"
 export KEYSTORE_PASS="你的密钥口令"
 export KEY_ALIAS="jieshou"
 bash android/build.sh
-# 产物：android/dist/Jieshou-Android-v2.0.0.apk（未设置 KEYSTORE_* 时输出未签名包）
+# 产物：android/dist/Jieshou-Android-v2.1.0.apk（未设置 KEYSTORE_* 时输出未签名包）
 ```
 
 脚本流程：复制 `prototype/` 到 `android/assets/www` → `aapt2 compile/link`（带 `-A assets`）→ `javac -source 8 -target 8` → `d8` → 把 `classes.dex` 追加进 APK → `zipalign -p 4` → `apksigner` 签名并校验 v1/v2/v3。

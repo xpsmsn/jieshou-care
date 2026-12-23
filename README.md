@@ -73,7 +73,7 @@ MIT 许可 · 安卓离线版 **0 权限 / 不联网** · 纯静态前端（无�
 
 ### 1）直接用安卓离线版
 
-到 [Releases](https://github.com/xpsmsn/jieshou-care/releases/latest) 下载 `Jieshou-Android-v2.0.0.apk`（约 0.8 MB，Android 6.0+，**不申请任何权限**）。
+到 [Releases](https://github.com/xpsmsn/jieshou-care/releases/latest) 下载 `Jieshou-Android-v2.1.0.apk`（约 0.8 MB，Android 6.0+，**不申请任何权限**）。
 
 1. 安装后打开即是「今天」，无需登录、无需联网；
 2. 「我的 → 数据与备份 → 新建我的家庭」清空演示数据，填上预产期或宝宝生日；
@@ -113,7 +113,7 @@ python3 setup_collections.py --env-file .env --url http://127.0.0.1:18090
 ```bash
 export ANDROID_SDK="$HOME/Android/Sdk" JAVA_HOME="/path/to/jdk-17"
 export KEYSTORE_PATH="$PWD/my-release.keystore" KEYSTORE_PASS="***" KEY_ALIAS="jieshou"
-bash android/build.sh   # 产物：android/dist/Jieshou-Android-v2.0.0.apk
+bash android/build.sh   # 产物：android/dist/Jieshou-Android-v2.1.0.apk
 ```
 
 详见 [`android/README.md`](android/README.md)。仓库不包含任何签名密钥。

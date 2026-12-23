@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.jieshou.family"
-    android:versionCode="2"
-    android:versionName="2.0.0">
+    android:versionCode="6"
+    android:versionName="2.1.0">
 
     <!-- 离线壳不申请任何权限：页面全部来自安装包内置 assets，不联网、不读写共享存储 -->
     <uses-sdk

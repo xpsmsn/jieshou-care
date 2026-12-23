@@ -126,18 +126,14 @@
     const notices = JS.views.buildNotices ? JS.views.buildNotices(state, viewRole, new Date()) : [];
     const noticeCount = notices.filter((n) => n.action).length;
     const noticeBtn = `<button class="icon-btn notice-btn" type="button" data-action="open-notices" aria-label="提醒中心${noticeCount ? `，${noticeCount} 条待留意` : ""}">${icon("bell")}${noticeCount ? `<span class="notice-dot">${noticeCount > 9 ? "9+" : noticeCount}</span>` : ""}</button>`;
-    const themeBtn = `<button class="icon-btn" type="button" data-action="toggle-theme" aria-label="切换日间/夜间模式">${icon(state.theme === "night" ? "sun" : "moon")}</button>`;
     const avatar = `<button class="avatar ${role.key === "dad" ? "avatar--green" : ""}" type="button" data-action="switch-tab" data-tab="me" aria-label="打开我的，当前视角：${role.long}">${esc(role.initial)}</button>`;
-    const actions = `<div class="topbar-actions">${noticeBtn}${themeBtn}${avatar}</div>`;
-    if (activeTab === "today") {
-      return `<div class="brand"><span class="brand-seal" aria-hidden="true">接</span><span class="brand-text"><span class="brand-name">接手</span><span class="brand-sub">家庭照护手帖</span></span></div>
-        ${actions}`;
-    }
+    const actions = `<div class="topbar-actions">${noticeBtn}${avatar}</div>`;
     const copy = {
-      records: ["记录", "把碎片，变成一条时间线"],
-      together: ["协作", "两个人，一张照护卡"],
+      today: ["今天", `${state.stage === "pregnancy" ? "孕期" : "新生儿"} · ${role.label}视角`],
+      records: ["记录", "孕期到产后，都在这里"],
+      together: ["协作", "两个人的照护分工"],
       me: ["我的", "档案、视角与数据"],
-    }[activeTab] || ["接手", "家庭照护操作台"];
+    }[activeTab] || ["今天", ""];
     return `<div class="topbar-title"><h1>${copy[0]}</h1><p>${copy[1]}</p></div>${actions}`;
   }
 
@@ -266,8 +262,8 @@
     }
     const canEdit = role === "mom" || role === "dad";
     return `<section class="cover" aria-label="阶段概览">
-      <img class="cover-img" src="${esc(photoSrc(state, slot))}" alt="" data-cover-slot="${slot}">
-      <div class="cover-inner">
+      <div class="cover-photo">
+        <img class="cover-img" src="${esc(photoSrc(state, slot))}" alt="" data-cover-slot="${slot}">
         <div class="cover-top">
           <span class="cover-kicker">${isPreg ? "孕期" : "新生儿"} · ${esc(roleName)}版</span>
           <div class="cover-top-right">
@@ -275,14 +271,17 @@
             ${canEdit ? `<button class="cover-edit" type="button" data-action="open-photos" data-slot="${slot}" aria-label="更换首页封面">${icon("camera")}换封面</button>` : ""}
           </div>
         </div>
-        <div class="cover-body">
-          <div class="cover-figure"><span class="cover-big">${big}</span><span class="cover-unit">${unit}</span></div>
-          <h2 class="cover-title">${title}</h2>
-        </div>
       </div>
-      <div class="cover-ruler" aria-hidden="true"><i style="width:${progressPct}%"></i></div>
-    </section>
-    <p class="cover-note"><b>${esc(progressLabel)} · ${esc(footRight)}</b>${esc(roleLead)}</p>`;
+      <div class="cover-body">
+        <div class="cover-head-row">
+          <div class="cover-figure"><span class="cover-big">${big}</span><span class="cover-unit">${unit}</span></div>
+          <div class="cover-progress"><span>${esc(progressLabel)}</span><em>${esc(footRight)}</em></div>
+        </div>
+        <h2 class="cover-title">${title}</h2>
+        <div class="cover-ruler" aria-hidden="true"><i style="width:${progressPct}%"></i></div>
+        <p class="cover-lead">${esc(roleLead)}</p>
+      </div>
+    </section>`;
   }
 
   function fetalStatusCard(state, now) {
@@ -387,27 +386,34 @@
     const isPreg = state.stage === "pregnancy";
     const recent = state.sessions.slice(0, 2);
     const nextEventHtml = isPreg ? nextCheckupCard(state, now) : nextVaccineCard(state, now);
-    return `${viewerBanner(ui.viewRole)}
-      ${todayHero(state, now, ui)}
-      ${isPreg ? fetalStatusCard(state, now) : newbornStatusCard(state, now)}
-      ${quickGrid(state.stage)}
-      ${tasksTodayHTML(state, ui.viewRole)}
-      ${isPreg ? pregnancyHealthHub(state, ui) : newbornGrowthHub(state, ui)}
-      <section class="section">
-        <div class="section-head"><div><h2>下一件大事</h2><p>${isPreg ? "提前准备，到那天不慌。" : "疫苗与体检，别漏。"}</p></div></div>
-        ${nextEventHtml}
-      </section>
-      ${isPreg
-        ? (recent.length ? `<section class="section">
-            <div class="section-head"><div><h2>最近胎动</h2><p>每次计时的次数、时长、时段都会保留。</p></div><button class="text-link" type="button" data-action="open-fetal-stats">统计${icon("chevron-right")}</button></div>
+    const recentOrHandoff = isPreg
+      ? (recent.length ? `<section class="section">
+            <div class="section-head"><div><h2>最近胎动</h2></div><button class="text-link" type="button" data-action="open-fetal-stats">统计${icon("chevron-right")}</button></div>
             ${recent.map((s) => sessionCardHTML(s, true)).join("")}
             <div class="today-actions"><button class="btn btn--ghost btn--sm" type="button" data-action="open-manual-session">${icon("edit")} 补录</button><button class="btn btn--ghost btn--sm" type="button" data-action="open-fetal-stats">${icon("chart")} 胎动统计</button></div>
           </section>` : "")
-        : `<section class="section">
-            <div class="section-head"><div><h2>照护交接</h2><p>上一班给下一班，一眼看清。</p></div><button class="text-link" type="button" data-action="open-records" data-tab="baby">全部记录${icon("chevron-right")}</button></div>
+      : `<section class="section">
+            <div class="section-head"><div><h2>照护交接</h2></div><button class="text-link" type="button" data-action="open-records" data-tab="baby">全部记录${icon("chevron-right")}</button></div>
             ${handoffMiniHTML(state, now)}
-          </section>`}
-      ${knowledgeRow(state.stage)}`;
+          </section>`;
+    return `${viewerBanner(ui.viewRole)}
+      <div class="home-layout">
+        <div class="home-col home-col--main">
+          ${todayHero(state, now, ui)}
+          ${isPreg ? fetalStatusCard(state, now) : newbornStatusCard(state, now)}
+          ${quickGrid(state.stage)}
+          ${tasksTodayHTML(state, ui.viewRole)}
+        </div>
+        <div class="home-col home-col--side">
+          ${isPreg ? pregnancyHealthHub(state, ui) : newbornGrowthHub(state, ui)}
+          <section class="section">
+            <div class="section-head"><div><h2>下一件大事</h2></div></div>
+            ${nextEventHtml}
+          </section>
+          ${recentOrHandoff}
+          ${knowledgeRow(state.stage)}
+        </div>
+      </div>`;
   }
 
   /* ---------- 记录 ---------- */
